@@ -1,5 +1,6 @@
 # reference files and results stay on the user's computer
 data/
+results/
 raw_dir/
 *.fai
 *.part

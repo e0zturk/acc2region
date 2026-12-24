@@ -16,7 +16,7 @@ import argparse
 import re
 import sys
 
-VERSION = "2026-12-23.1"      # shown on screen and in the outputs: tells which file was run
+VERSION = "2026-12-24.1"      # shown on screen and in the outputs: tells which file was run
 RELEASE = 116                 # Ensembl release of the genome and the annotation (kept together)
 
 # ---------------------------------------------------------------------------
@@ -60,8 +60,9 @@ def parse_args(argv=None):
                      help=f"Ensembl {RELEASE} gene annotation; downloaded into data/ if missing")
 
     # --- output -------------------------------------------------------------------------
-    arg.add_argument("-o", "--output", default="regions", metavar="PREFIX",
-                     help="Output name prefix: PREFIX.fasta, PREFIX.bed, PREFIX.tsv (default: regions)")
+    arg.add_argument("-o", "--output", default="regions", metavar="NAME",
+                     help="Output name: results/NAME.fasta, .bed and .tsv (default: regions). "
+                          "A name with a folder, e.g. other/NAME, is written there instead")
     arg.add_argument("--version", action="version", version=f"get_region.py {VERSION}")
 
     args = arg.parse_args(argv)
@@ -69,7 +70,17 @@ def parse_args(argv=None):
     # --- checks that argparse cannot do by itself -----------------------------------------
     if args.upstream < 0 or args.downstream < 0:
         arg.error("-up and -down must be 0 or more")
+    args.output = output_path(args.output)
     return args
+
+
+def output_path(name, folder="results"):
+    """Where the output files go: a bare name goes into the results folder, a name that already
+    has a folder stays as given. The folder is made if it does not exist."""
+    import os
+    path = name if os.path.dirname(name) else os.path.join(folder, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    return path
 
 
 # ---------------------------------------------------------------------------

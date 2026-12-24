@@ -87,8 +87,9 @@ resolve-gene -l acc_list.txt -mail you@example.org
 get-region -i resolved_genes.tsv -o regions
 ```
 
-`get-region` writes `regions.fasta`, `regions.bed` and `regions.tsv`. By default it cuts
-1000 bases on each side of the transcription start site (TSS), 2001 bases with the TSS itself.
+`get-region` writes `regions.fasta`, `regions.bed` and `regions.tsv` into a `results` folder,
+which it creates inside the folder you are working in. By default it cuts 1000 bases on each
+side of the transcription start site (TSS), 2001 bases with the TSS itself.
 
 The first `get-region` run downloads the Ensembl 116 genome and annotation into a `data` folder,
 which it creates inside the folder you are working in (about 1 GB to download, about 3 GB
