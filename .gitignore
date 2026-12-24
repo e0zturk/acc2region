@@ -1,0 +1,10 @@
+# reference files and results stay on the user's computer
+data/
+raw_dir/
+*.fai
+*.part
+# Python
+__pycache__/
+*.egg-info/
+build/
+dist/

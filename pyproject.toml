@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acc2region"
+version = "0.1.0"
+description = "From any accession number or sequence to the genomic region of its human gene (GRCh38, Ensembl 116)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Emre Öztürk" }]
+requires-python = ">=3.10"
+dependencies = [
+    "biopython>=1.81",
+    "mygene>=3.2.2",
+    "requests>=2.31.0",
+    "pyfaidx>=0.8.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/e0zturk/acc2region"
+
+[project.scripts]
+resolve-gene = "resolve_gene:main"
+get-region = "get_region:main"
+
+[tool.setuptools]
+py-modules = ["resolve_gene", "get_region"]

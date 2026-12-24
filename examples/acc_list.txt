@@ -1,0 +1,3 @@
+Gene;Accession
+CARS2;NM_001352252.2
+DDR2;NM_006182.4
